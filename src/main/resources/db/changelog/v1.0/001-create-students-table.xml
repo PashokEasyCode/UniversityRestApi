@@ -1,0 +1,29 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+    <changeSet id="2" author="Pavel">
+        <createTable tableName="students">
+            <column name="id" type="integer" autoIncrement="true">
+            <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar">
+                <constraints nullable="false"/>
+            </column>
+            <column name="surname" type="varchar">
+                <constraints nullable="false"/>
+            </column>
+            <column name="group_id" type="integer">
+            <constraints nullable="true" foreignKeyName="fk_student_group" referencedTableName="groups"
+                         referencedColumnNames="id"/>
+            </column>
+            <column name="enrollment_date" type="date">
+            <constraints nullable="true"/>
+            </column>
+        </createTable>
+        <createIndex tableName="students" indexName="index_student_groups">
+            <column name="group_id">
+            </column>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

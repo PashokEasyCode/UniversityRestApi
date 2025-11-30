@@ -1,0 +1,154 @@
+openapi: 3.0.0
+info:
+  title: "University App"
+  version: "1.0.0"
+servers:
+  - url: http://localhost:8081
+paths:
+  /v1/groups/all:
+    get:
+      tags: ["Groups"]
+      summary: "Получить список всех групп и количество их студентов"
+      operationId: "getAllGroups"
+      responses:
+        200:
+          description: "Успешный ответ"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GroupDTOResponse'
+        504:
+          description: "Server is not available"
+  /v1/groups/{groupNumber}:
+    get:
+      tags: ["Groups"]
+      summary: "Получить информацию о группе по ее номеру"
+      operationId: "getGroupByNumber"
+      parameters:
+        - name: groupNumber
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "CS-101"
+      responses:
+        200:
+          description: "Успешный ответ"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupDTOResponse'
+        400:
+          description: "Невалидные данные"
+  /v1/groups/add:
+    post:
+      tags: ["Groups"]
+      summary: "Добавить новую группу вместе со студентами"
+      operationId: "addNewGroup"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupDTORequest'
+      responses:
+        201:
+          description: "Новая группа со студентами была добавлена"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupDTOResponse'
+        400:
+          description: "Невалидные данные"
+  /v1/students/add:
+    post:
+      tags: ["Students"]
+      summary: "Добавить нового студента в группу"
+      operationId: "addNewStudentToGroup"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentDTO'
+      responses:
+        201:
+          description: "Студент успешно добавлен в группу"
+        400:
+          description: "Невалидные данные"
+  /v1/students/del:
+    post:
+      tags: ["Students"]
+      summary: "Удалить студента из группы"
+      operationId: "removeStudentFromGroup"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentDTO'
+      responses:
+        200:
+          description: "Студент успешно удален"
+        400:
+          description: "Невалидные данные"
+components:
+  schemas:
+    GroupDTOResponse:
+      type: object
+      properties:
+        number:
+          type: string
+          example: "CS-101"
+        department:
+          type: string
+          example: "IT"
+        students:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/StudentDTO'
+        studentAmount:
+          type: integer
+          example: 27
+    StudentDTO:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Ivan"
+        surname:
+          type: string
+          example: "Ivanov"
+        EnrollmentDate:
+          type: string
+          format: date
+          example: "2024-01-15"
+          description: "Дата зачисления в группу"
+        groupNumber:
+          type: string
+          example: "CS-101"
+          nullable: true
+          description: "Название группы студента"
+    GroupDTORequest:
+      type: object
+      properties:
+        number:
+          type: string
+          example: "CS-101"
+        department:
+          type: string
+          example: "IT"
+        students:
+          type: array
+          nullable: false
+          items:
+            $ref: '#/components/schemas/StudentDTO'
+
+
+
+
+
+
